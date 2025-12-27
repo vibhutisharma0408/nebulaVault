@@ -1,0 +1,199 @@
+/* Base styles */
+body {
+  margin: 0;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  background-color: #121212;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* App container */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  background-attachment: fixed;
+}
+
+/* App title */
+.app-title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #7c4dff, #ff4081);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: 0 0 10px rgba(124, 77, 255, 0.3);
+}
+
+/* Animation for the activity pulse */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 77, 255, 0.5);
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 77, 255, 0.7);
+}
+
+/* Form elements */
+.MuiOutlinedInput-root {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px !important;
+  transition: all 0.3s ease;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(124, 77, 255, 0.5) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #7c4dff !important;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.2);
+}
+
+/* Buttons */
+.MuiButton-contained {
+  text-transform: none !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.MuiButton-containedPrimary {
+  background: linear-gradient(45deg, #7c4dff, #651fff) !important;
+}
+
+.MuiButton-containedPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(124, 77, 255, 0.3) !important;
+}
+
+.MuiButton-containedSecondary {
+  background: linear-gradient(45deg, #ff4081, #f50057) !important;
+}
+
+/* Tabs */
+.MuiTabs-indicator {
+  height: 3px !important;
+  border-radius: 3px 3px 0 0;
+}
+
+.MuiTab-root {
+  text-transform: none !important;
+  font-weight: 500 !important;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.MuiTab-root.Mui-selected {
+  opacity: 1;
+  color: #fff !important;
+}
+
+/* List items */
+.MuiListItem-root {
+  transition: all 0.3s ease !important;
+  background-color: rgba(30, 30, 30, 0.7) !important;
+  margin-bottom: 8px !important;
+  border-radius: 8px !important;
+  border-left: 3px solid transparent;
+}
+
+.MuiListItem-root:hover {
+  background-color: rgba(124, 77, 255, 0.1) !important;
+  border-left-color: #7c4dff;
+  transform: translateX(4px);
+}
+
+/* Card/Paper styling */
+.MuiPaper-root {
+  background-color: rgba(30, 30, 30, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.MuiPaper-root:hover {
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .app-title {
+    font-size: 1.5rem;
+  }
+  
+  .MuiTabs-flexContainer {
+    justify-content: space-around;
+  }
+  
+  .MuiTab-root {
+    min-width: auto;
+    padding: 12px 8px;
+  }
+}
+
+/* Loading animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Status indicators */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-online {
+  background-color: #4caf50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+}
+
+.status-offline {
+  background-color: #f44336;
+  box-shadow: 0 0 10px rgba(244, 67, 54, 0.7);
+}
